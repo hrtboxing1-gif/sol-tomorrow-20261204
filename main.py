@@ -13,6 +13,8 @@ TEXT = ENTRY_PATH.read_text(encoding="utf-8").strip()
 
 if not TEXT or len(TEXT) > 300:
     raise SystemExit(f"call is {len(TEXT)} chars; gate is 1-300 chars")
+if TEXT[-1] not in ".!?":
+    raise SystemExit("call must end with a terminal punctuation mark (. ! ?)")
 
 out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
 out_dir.mkdir(parents=True, exist_ok=True)
